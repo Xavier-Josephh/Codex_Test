@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenAI Chatbot UI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="chat-panel">
+        <div class="chat-header">
+          <div>
+            <p class="eyebrow">OpenAI chatbot</p>
+            <h1>Ask anything</h1>
+          </div>
+          <div class="status-pill" id="status-pill">Checking setup…</div>
+        </div>
+
+        <div class="chat-stream" id="chat-stream" aria-live="polite">
+          <article class="message assistant">
+            <div class="message-role">Assistant</div>
+            <p>
+              Hi! I’m connected through your app server, so your API key stays on the backend.
+              Add your OpenAI key to <code>.env</code>, then start chatting.
+            </p>
+          </article>
+        </div>
+
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="prompt">Message</label>
+          <textarea
+            id="prompt"
+            name="prompt"
+            rows="1"
+            placeholder="Type your message here..."
+            required
+          ></textarea>
+          <button type="submit" id="send-button">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <template id="message-template">
+      <article class="message">
+        <div class="message-role"></div>
+        <p></p>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
